@@ -22,7 +22,7 @@ app.whenReady().then(()=>{
  ipcMain.handle('link-stop',e=>{if(mine(e))shut()});ipcMain.on('link-say',(e,k,r)=>{if(mine(e))asks.get(k)?.(typeof r==='string'?r:null)});app.on('before-quit',shut);
  Menu.setApplicationMenu(null);
  win=new BrowserWindow({width:1280,height:800,minWidth:400,minHeight:500,backgroundColor:'#bfe3f2',title:'The Cozy Nook',icon:path.join(BUILT,'icon-512.png'),webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
- win.maximize();win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());
+ win.maximize();win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',(e,u)=>{if(u!=='cozy://game/index.html')e.preventDefault()});
  win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault()}});
  win.loadURL('cozy://game/index.html')});
 app.on('window-all-closed',()=>app.quit())}
