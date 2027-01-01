@@ -5,3 +5,4 @@
 *.exe
 *.zip
 node_modules/
+!download/TheCozyNook.apk
