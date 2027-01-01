@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="app">The Cozy Nook</string><color name="peach">#ffd3c4</color>
+<style name="Game" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/sky</item><item name="android:statusBarColor">@color/sky</item><item name="android:navigationBarColor">@color/sky</item></style><color name="sky">#bfe3f2</color></resources>

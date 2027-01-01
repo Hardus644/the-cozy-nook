@@ -1,0 +1,4 @@
+import*as R from'resedit';import fs from'fs';
+const PE=R.default?.NtExecutable?R.default:R;const e=PE.NtExecutable.from(fs.readFileSync('win/electron.exe')),res=PE.NtExecutableResource.from(e);
+const ico=PE.Data.IconFile.from(fs.readFileSync('icon.ico'));const g=PE.Resource.IconGroupEntry.fromEntries(res.entries)[0];PE.Resource.IconGroupEntry.replaceIconsForResource(res.entries,g.id,g.lang,ico.icons.map(i=>i.data));
+const v=PE.Resource.VersionInfo.fromEntries(res.entries)[0],l=v.getAvailableLanguages()[0]||{lang:1033,codepage:1200};v.setStringValues(l,{ProductName:'The Cozy Nook',FileDescription:'The Cozy Nook',CompanyName:'',OriginalFilename:'The Cozy Nook.exe',InternalName:'The Cozy Nook',LegalCopyright:''});v.setFileVersion(1,0,0,0);v.setProductVersion(1,0,0,0);v.outputToResourceEntries(res.entries);res.outputResource(e);fs.writeFileSync('win/The Cozy Nook.exe',Buffer.from(e.generate()));
