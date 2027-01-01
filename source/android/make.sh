@@ -8,7 +8,7 @@ def art(S,k,bg):
     d.rectangle((o+40*q,oy+196*q,o+216*q,oy+212*q),fill='#8a3f2a');return im
 art(432,.78,(0,0,0,0)).save('res/mipmap-xxxhdpi/front.png');art(768,.95,'#ffd3c4').resize((192,192),Image.LANCZOS).save('res/mipmap-xxxhdpi/icon.png')
 P
-B=$(mktemp -d /tmp/cozyapk.XXXX); DEST=$2; mkdir -p $B/c $B/assets/game "$DEST"; for f in index.html local.js link.js update.js version.txt three.slim.js fredoka.woff2 icon-192.png icon-512.png manifest.webmanifest; do cp ../web/$f $B/assets/game/; done; echo "assets $B/assets"
+B=$(mktemp -d /tmp/cozyapk.XXXX); DEST=$2; mkdir -p $B/c $B/assets/game "$DEST"; for f in index.html local.js link.js update.js online.js version.txt three.slim.js fredoka.woff2 icon-192.png icon-512.png manifest.webmanifest; do cp ../web/$f $B/assets/game/; done; echo "assets $B/assets"
 javac -nowarn -source 8 -target 8 -bootclasspath $J -d $B/c src/nook/cozy/*.java 2>&1 | grep -v warning || true
 dalvik-exchange --dex --min-sdk-version=24 --output=$B/classes.dex $B/c
 aapt package -f -M AndroidManifest.xml -S res -A $B/assets -I $J -0 arsc -F $B/a.apk
