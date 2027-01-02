@@ -8,7 +8,7 @@ public class Main extends Activity{
   if(Build.VERSION.SDK_INT>=28)try{WindowManager.LayoutParams p=getWindow().getAttributes();WindowManager.LayoutParams.class.getField("layoutInDisplayCutoutMode").setInt(p,1);getWindow().setAttributes(p);}catch(Exception e){}
   File[]old=Photo.dir(this).listFiles();if(old!=null)for(File f:old)f.delete();
   up=new Updater(new File(getFilesDir(),"updates"),new Updater.Built(){public InputStream open(String n)throws IOException{return getAssets().open("game/"+n);}},"https://raw.githubusercontent.com/Hardus644/the-cozy-nook/main/update/",new Updater.Code(){public byte[]un64(String s){return android.util.Base64.decode(s,android.util.Base64.DEFAULT);}});up.choose();
-  web=new WebView(this);web.setBackgroundColor(Color.rgb(191,227,242));web.setOverScrollMode(View.OVER_SCROLL_NEVER);setContentView(web);
+  web=new WebView(this);web.setBackgroundColor(Color.rgb(255,233,216));web.setOverScrollMode(View.OVER_SCROLL_NEVER);setContentView(web);
   WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setTextZoom(100);s.setSupportZoom(false);
   web.addJavascriptInterface(new Bridge(),"cozyAndroid");
   web.setWebViewClient(new WebViewClient(){
@@ -49,6 +49,7 @@ public class Main extends Activity{
  void look(){pool.execute(new Runnable(){public void run(){int v=0;try{v=up.check();}catch(Exception e){checked=false;}final int r=v;if(r!=0)runOnUiThread(new Runnable(){public void run(){if(!isDestroyed())web.evaluateJavascript("window.cozyUpdate&&cozyUpdate("+r+")",null);}});}});}
  class Bridge{
   @JavascriptInterface public void alive(){up.alive();if(!checked){checked=true;look();}}
+  @JavascriptInterface public void exit(){runOnUiThread(new Runnable(){public void run(){if(Build.VERSION.SDK_INT>=21)finishAndRemoveTask();else finish();}});}
   @JavascriptInterface public void restart(){runOnUiThread(new Runnable(){public void run(){up.choose();checked=false;web.clearCache(true);web.loadUrl(HOME);}});}
   @JavascriptInterface public void shop(){runOnUiThread(new Runnable(){public void run(){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/Hardus644/the-cozy-nook/releases/latest")));}catch(Exception e){}}});}
   /* the link to the computer: only to addresses inside the home network */
