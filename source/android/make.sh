@@ -14,6 +14,6 @@ dalvik-exchange --dex --min-sdk-version=24 --output=$B/classes.dex $B/c
 aapt package -f -M AndroidManifest.xml -S res -A $B/assets -I $J -0 arsc -F $B/a.apk
 (cd $B && zip -q a.apk classes.dex)
 zipalign -f 4 $B/a.apk $B/b.apk
-apksigner sign --v4-signing-enabled false --ks key.jks --ks-pass "pass:$COZY_PASS" --out "$DEST/The Cozy Nook.apk" $B/b.apk
+apksigner sign --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --min-sdk-version 21 --ks key.jks --ks-pass "pass:$COZY_PASS" --out "$DEST/The Cozy Nook.apk" $B/b.apk
 apksigner verify -v "$DEST/The Cozy Nook.apk" | head -5; zipalign -c 4 "$DEST/The Cozy Nook.apk" && echo aligned
 aapt dump badging "$DEST/The Cozy Nook.apk" | head -20; aapt list "$DEST/The Cozy Nook.apk"; ls -la "$DEST"
